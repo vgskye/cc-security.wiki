@@ -25,9 +25,9 @@ The directory digest is calculated using the algorithm in the following pseudoco
 ```py
 def getDirectoryDigest(path):
     if fs.isFile(path):
-        return blake2s(fs.read(path), "file")
+        return blake2sHex(fs.read(path), "file")
     summary = ""
     for entry in fs.list(path):
-        summary += entry + "\t" + getDirectoryDigest(path + "/" + entry).hex() + "\n"
-    return blake2s(summary, "dir")
+        summary += entry + "\t" + getDirectoryDigest(path + "/" + entry) + "\n"
+    return blake2sHex(summary, "dir")
 ```
